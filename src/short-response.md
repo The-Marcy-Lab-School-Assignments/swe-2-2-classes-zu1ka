@@ -17,6 +17,9 @@ How would you explain to a budding developer what the drawbacks of using factory
 
 ## Response 1
 
+Factory functions are simple and great for making objects, but they have a few problems. Each object gets its own copy of the same methods, which can waste memory when you make many of them. They also don’t handle private data or inheritance very well.
+Classes solve these issues by letting all objects share the same methods, making them more efficient. They also make it easier to organize code, use inheritance, and protect private data.
+
 
 ---
 
@@ -26,8 +29,25 @@ Explain what factors you should consider when deciding to make a property/method
 
 ## Response 2
 
+You should make a property or method private when you don’t want other parts of your code to change or access it directly. This helps protect important data and prevents bugs from accidental changes.
 
----
+For example, in a BankAccount class, you’d make the balance private so it can only be changed through methods like deposit() or withdraw().
+
+
+```javascript
+class BankAccount {
+  #balance = 0;
+
+  deposit(amount) {
+    this.#balance += amount;
+  }
+
+  getBalance() {
+    return this.#balance;
+  }
+}
+
+```
 
 ## Prompt 3
 
@@ -35,7 +55,27 @@ Explain what factors you should consider when deciding to make a property/method
 
 ## Response 3
 
----
+You should make a property or method static when it belongs to the class itself, not to any specific instance. Static methods are useful for actions or data that are shared by all instances or don’t depend on individual object data.
+For example, in a BankAccount class, you might want to track the total number of accounts:
+
+--- 
+```javascript
+class BankAccount {
+  static totalAccounts = 0;
+
+  constructor() {
+    BankAccount.totalAccounts++;
+  }
+
+  static getTotalAccounts() {
+    return BankAccount.totalAccounts;
+  }
+}
+
+```
+
+Here, totalAccounts and getTotalAccounts() are static because they track information about all accounts, not just one.
+
 
 ## Prompt 4
 
@@ -48,7 +88,7 @@ class Vault {
     this.#secrets.push(newSecret);
   }
   listSecrets() {
-    return this.#secrets;
+    return [...this.#secrets];
   }
 }
 ```
@@ -56,3 +96,8 @@ class Vault {
 Identify what the mistake is, explain why it is a problem, and suggest a way to fix it.
 
 ## Response 4
+
+The mistake is that the listSecrets() method returns the actual private array #secrets.
+That’s a problem because if someone calls vault.listSecrets(), they can still change the private data by modifying the returned array (for example, using .push() or .pop()), which breaks encapsulation.
+To fix it, return a copy of the array instead of the original. 
+
